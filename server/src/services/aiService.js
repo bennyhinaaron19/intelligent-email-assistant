@@ -16,7 +16,7 @@ class AIService {
   /**
    * Helper to get Gemini model
    */
-  _getModel(modelName = 'gemini-1.5-flash') {
+  _getModel(modelName = 'gemini-2.5-flash') {
     if (!this.geminiClient && config.GEMINI_API_KEY) {
       this.geminiClient = new GoogleGenerativeAI(config.GEMINI_API_KEY);
     }
@@ -64,7 +64,7 @@ Key Deadlines & Dates:
         return {
           success: true,
           summary: text,
-          modelUsed: 'gemini-1.5-flash'
+          modelUsed: 'gemini-2.5-flash'
         };
       } catch (error) {
         console.warn('Gemini API call failed, using intelligent fallback:', error.message);
@@ -134,7 +134,7 @@ CRITICAL RULES:
           success: true,
           reply: text,
           tone,
-          modelUsed: 'gemini-1.5-flash'
+          modelUsed: 'gemini-2.5-flash'
         };
       } catch (error) {
         console.warn('Gemini API call failed for reply, using fallback:', error.message);
@@ -144,7 +144,7 @@ CRITICAL RULES:
     // Fallback Reply Draft
     let greeting = `Hi ${senderName.split(' ')[0] || senderName},`;
     let bodyText = `Thank you for your email regarding "${subject}".\n\nI have reviewed the details and am working on the items requested. I will follow up with full confirmation shortly.`;
-    
+
     if (tone === 'concise') {
       bodyText = `Thanks for following up on "${subject}". Confirmed and on track. I will send updates soon.`;
     } else if (tone === 'friendly') {
