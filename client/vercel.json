@@ -3,6 +3,10 @@
         {
             "source": "/api/:path*",
             "destination": "https://intelligent-email-assistant-u8zk.onrender.com/api/:path*"
+        },
+        {
+            "source": "/(.*)",
+            "destination": "/index.html"
         }
     ]
 }
